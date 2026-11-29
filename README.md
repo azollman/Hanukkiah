@@ -1,0 +1,44 @@
+# Hanukkiah
+
+An ESP8266 D1 mini controls eight candles and a shamash from a browser on your local Wi-Fi network. It can follow the Hanukkah lighting schedule for a U.S. ZIP code or let you switch each LED on and off by hand.
+
+## Wiring
+
+The sketch uses active-low outputs. For a bare LED on the 3.3 V rail, put a current-limiting resistor in series with the LED, with the anode toward 3.3 V and the cathode toward the output pin. Use a 3.3 V-compatible driver for a 5 V load.
+
+| LED | D1 mini pin |
+| --- | --- |
+| Shamash | D0 |
+| Candle 1 | D1 |
+| Candle 2 | D2 |
+| Candle 3 | D3 |
+| Candle 4 | D4 |
+| Candle 5 | D5 |
+| Candle 6 | D6 |
+| Candle 7 | D7 |
+| Candle 8 | TX (GPIO1) |
+
+Leave D8 (GPIO15) clear so it stays low at reset. D3 and D4 need to stay high at normal boot. Candle 8 may flicker while the ESP8266 sends its startup log on TX. If the LED wiring interferes with flashing, disconnect it with power off and upload over USB.
+
+## Build and upload
+
+1. Install the [ESP8266 Arduino core](https://arduino-esp8266.readthedocs.io/en/stable/installing.html) and [ArduinoJson 7](https://arduinojson.org/v7/). The firmware was built with ESP8266 core 3.1.2 and ArduinoJson 7.4.2.
+2. Copy `wifi_secrets.example.h` to `wifi_secrets.h` beside `Hanukkiah.ino`. Fill in your 2.4 GHz Wi-Fi network name and password. Keep that header and the compiled firmware private. The firmware contains the credentials used to connect.
+3. Open `Hanukkiah.ino` in the Arduino IDE, select **LOLIN(WEMOS) D1 R2 & mini**, select the board's serial port, and upload.
+
+With Arduino CLI, run these commands from the sketch directory after installing the core and library. Replace `COM6` with your board's port.
+
+```sh
+arduino-cli compile --fqbn esp8266:esp8266:d1_mini --output-dir build .
+arduino-cli upload --fqbn esp8266:esp8266:d1_mini --input-dir build --port COM6 .
+```
+
+## Dashboard
+
+Open [hanukkiah.local](http://hanukkiah.local/) from a device on the same network. If the hostname does not resolve, use the IP address shown for `hanukkiah` in your router's client list. The dashboard uses HTTP and has no login, so keep it on a trusted LAN.
+
+- **Normal mode** is selected at startup. Save a five-digit U.S. ZIP code to load the eight-night schedule in that location's time zone. At each lighting time, the board turns on the shamash and candles 1 through that night's number. It turns them off at the following sunrise.
+- **Manual mode** lets each candle and the shamash stay on or off independently until you switch it again or return to Normal mode.
+- **Settings** saves PWM and ZIP to flash. PWM defaults to `80`. The active-low scale runs from `0` (full on) to `100` (off). A blank ZIP pauses automatic lighting.
+
+Normal mode syncs the clock via NTP and retrieves [candle-lighting times](https://www.hebcal.com/home/195/jewish-calendar-rest-api) and [sunrise times](https://www.hebcal.com/home/1663/zmanim-halachic-times-api) from Hebcal over HTTPS. It keeps the loaded schedule in memory while powered. After a restart, it needs Internet access to sync the clock and fetch the schedule again.
