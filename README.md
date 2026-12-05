@@ -10,6 +10,8 @@ Open [Hanukkiah.3mf](Hanukkiah.3mf) as a project in Bambu Studio. The project is
 
 Print all four plates. The candle-stem plate contains eight identical stems, one for each arm. Keep track of which face of each main vertical section was against the print bed so you can align those faces during assembly.
 
+To change the height, modify, add, or remove lower vertical sections. Keep the top vertical section as designed so the arms fit. Check that the assembled Hanukkiah is stable on its base and that all LED leads reach the board with enough slack to take the sections apart for storage.
+
 ## Assembly
 
 Use 30 AWG insulated wire and super glue. Assemble the arms before joining the vertical body sections so you can thread the LED leads down into the base.
@@ -17,8 +19,9 @@ Use 30 AWG insulated wire and super glue. Assemble the arms before joining the v
 1. Feed the LED wires through each arm and up through its candle stem. Leave enough wire to reach the ESP board in the base, plus slack so the body sections can be pulled apart for storage without tugging on the wires or solder joints.
 2. Super glue each candle stem to its arm. Keep glue out of the wire passage.
 3. Solder the wires to the LED, checking polarity against the [wiring instructions](#wiring). Then super glue the LED into position on top of the stem.
-4. Dry-fit the main vertical sections with their print-bed faces pointing in the same direction. As you assemble the body, thread the wire tails down through the vertical sections and into the base. Keep wires clear of the joints so they don’t get pinched. Leave the body sections unglued so they can be taken apart for storage.
-5. With power disconnected, solder or otherwise connect the leads to the ESP board in the base using the pin mapping below. Test each candle and the shamash in Manual mode before closing the base.
+4. Thread the shamash wires through its unique stem, leaving a long tail to reach the base. Super glue the shamash stem to the top of the upper vertical section. Solder or otherwise connect the wires to the shamash LED, checking polarity, then super glue the LED onto the stem.
+5. Dry-fit the main vertical sections with their print-bed faces pointing in the same direction. As you assemble the body, thread the arm and shamash wire tails down through the vertical sections and into the base. Keep wires clear of the joints so they don’t get pinched. Leave the body sections unglued so they can be taken apart for storage.
+6. With power disconnected, solder or otherwise connect the leads to the ESP board in the base using the pin mapping below. Test each candle and the shamash in Manual mode before closing the base.
 
 ## Wiring
 
