@@ -2,6 +2,24 @@
 
 An ESP8266 D1 mini controls eight candles and a shamash from a browser on your local Wi-Fi network. It can follow the Hanukkah lighting schedule for a U.S. ZIP code or let you switch each LED on and off by hand.
 
+![Render of the assembled Hanukkiah](Hanukkiah.png)
+
+## Printing
+
+Open [Hanukkiah.3mf](Hanukkiah.3mf) as a project in Bambu Studio. The project is arranged for printing across four plates: **base**, **verticals**, **arms**, and **candle stems**. It was saved for a Bambu Lab H2D with 0.4 mm nozzles, PLA, and a 0.2 mm layer height. If you use a different printer or filament, select the matching profiles and review the plate previews before printing.
+
+Print all four plates. The candle-stem plate contains eight identical stems, one for each arm. Keep track of which face of each main vertical section was against the print bed so you can align those faces during assembly.
+
+## Assembly
+
+Use 30 AWG insulated wire and super glue. Assemble the arms before joining the vertical body sections so you can thread the LED leads down into the base.
+
+1. Feed the LED wires through each arm and up through its candle stem. Leave enough wire to reach the ESP board in the base, plus slack so the body sections can be pulled apart for storage without tugging on the wires or solder joints.
+2. Super glue each candle stem to its arm. Keep glue out of the wire passage.
+3. Solder the wires to the LED, checking polarity against the [wiring instructions](#wiring). Then super glue the LED into position on top of the stem.
+4. Dry-fit the main vertical sections with their print-bed faces pointing in the same direction. As you assemble the body, thread the wire tails down through the vertical sections and into the base. Keep wires clear of the joints so they don’t get pinched. Leave the body sections unglued so they can be taken apart for storage.
+5. With power disconnected, solder or otherwise connect the leads to the ESP board in the base using the pin mapping below. Test each candle and the shamash in Manual mode before closing the base.
+
 ## Wiring
 
 The sketch uses active-low outputs. For a bare LED on the 3.3 V rail, put a current-limiting resistor in series with the LED, with the anode toward 3.3 V and the cathode toward the output pin. Use a 3.3 V-compatible driver for a 5 V load.
