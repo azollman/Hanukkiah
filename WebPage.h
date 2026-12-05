@@ -14,10 +14,10 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
     h1 { margin: 0 0 1.3rem; font: 400 clamp(2.5rem, 8vw, 4.25rem)/1 Georgia, serif; }
     h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
     section, form { margin-top: 1rem; padding: clamp(.85rem, 3vw, 1.25rem); border: 1px solid #3d4f6d; border-radius: 1rem; background: #19263d; }
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     button { min-height: 2.75rem; padding: .45rem .75rem; border: 1px solid #647696; border-radius: .55rem; background: #263955; color: inherit; cursor: pointer; }
     button:enabled:hover { background: #354e72; }
-    button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #ffcb77; outline-offset: 3px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #ffcb77; outline-offset: 3px; }
     button:disabled { cursor: default; }
     .modes { display: flex; gap: .5rem; }
     .modes button[aria-pressed="true"], #save { background: #ffcb77; color: #242132; font-weight: 650; }
@@ -35,9 +35,10 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
     label { display: block; font-weight: 650; }
     .pwm { display: flex; align-items: center; gap: .7rem; margin-top: .5rem; }
     input[type="range"] { flex: 1; min-width: 0; }
-    input[type="number"], #zip { padding: .55rem; border: 1px solid #647696; border-radius: .5rem; background: #10192b; color: inherit; }
+    input[type="number"], #zip, #startup-mode { padding: .55rem; border: 1px solid #647696; border-radius: .5rem; background: #10192b; color: inherit; }
     input[type="number"] { width: 4.8rem; }
-    #zip { width: 100%; margin-top: .5rem; }
+    #zip, #startup-mode { width: 100%; margin-top: .5rem; }
+    label[for="startup-mode"] { margin-top: .8rem; }
     table { width: 100%; margin-top: 1rem; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
     th, td { padding: .65rem .25rem; text-align: left; vertical-align: top; border-bottom: 1px solid #3d4f6d; }
     th:first-child { width: 26%; }
@@ -92,6 +93,11 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
         <div>
           <label for="zip">U.S. ZIP code</label>
           <input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" disabled>
+          <label for="startup-mode">Startup mode</label>
+          <select id="startup-mode" disabled>
+            <option value="normal">Normal (automatic)</option>
+            <option value="manual">Manual</option>
+          </select>
         </div>
       </div>
       <button id="save" disabled>Save settings</button>
@@ -115,6 +121,7 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
     const slider = select('#pwm-slider');
     const number = select('#pwm-number');
     const zip = select('#zip');
+    const startupMode = select('#startup-mode');
     const save = select('#save');
     const feedback = select('#feedback');
     const settingsFeedback = select('#settings-feedback');
@@ -187,12 +194,13 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
         button.setAttribute('aria-pressed', String(on));
         setText(button.querySelector('span'), on ? 'On' : 'Off');
       });
-      [slider, number, zip, save].forEach(control => { control.disabled = !state || busy; });
+      [slider, number, zip, startupMode, save].forEach(control => { control.disabled = !state || busy; });
       if (!state) return;
       setText(select('#candle-hint'), manual ? 'Select a candle to turn it on or off.' : 'The schedule controls the candles in Normal mode.');
       if (!dirty) {
         slider.value = number.value = state.pwm;
         zip.value = state.zip;
+        startupMode.value = state.startupMode;
       }
       renderSchedule();
     }
@@ -245,7 +253,7 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
     number.addEventListener('input', () => { if (number.value) slider.value = number.value; });
     select('#settings').addEventListener('submit', event => {
       event.preventDefault();
-      apply('/api/settings', { pwm: number.value, zip: zip.value }, settingsFeedback);
+      apply('/api/settings', { pwm: number.value, zip: zip.value, startupMode: startupMode.value }, settingsFeedback);
     });
     modes.forEach(button => button.addEventListener('click', () => apply('/api/mode', { mode: button.dataset.mode })));
     candles.forEach(button => button.addEventListener('click', () => apply('/api/led', {

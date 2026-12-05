@@ -11,7 +11,7 @@
 
 constexpr uint8_t ledPins[] = {D0, D1, D2, D3, D4, D5, D6, D7, 1};  // Candle 8 uses TX.
 constexpr uint8_t pwmOff = 100;
-constexpr uint8_t settingsVersion = 1;
+constexpr uint8_t settingsVersion = 2;
 constexpr char settingsPath[] = "/settings.bin";
 constexpr char pendingSettingsPath[] = "/settings.tmp";
 constexpr char hostname[] = "hanukkiah";
@@ -22,7 +22,10 @@ struct Settings {
   uint8_t version = settingsVersion;
   uint8_t pwm = 80;
   char zip[6] = {};
+  uint8_t startInManual = 0;
 };
+
+constexpr size_t legacySettingsSize = offsetof(Settings, startInManual);
 
 ESP8266WebServer server(80);
 Settings settings;
@@ -56,11 +59,18 @@ void loadSettings() {
     return;
   }
   File file = LittleFS.open(settingsPath, "r");
+  if (!file) {
+    return;
+  }
   Settings saved;
-  if (file && file.size() == sizeof(saved) &&
-      file.read(reinterpret_cast<uint8_t*>(&saved), sizeof(saved)) == sizeof(saved) &&
-      saved.version == settingsVersion && saved.pwm <= pwmOff && saved.zip[5] == '\0' &&
-      validZip(saved.zip)) {
+  const size_t size = file.size();
+  if ((size == legacySettingsSize || size == sizeof(saved)) &&
+      file.read(reinterpret_cast<uint8_t*>(&saved), size) == size &&
+      ((size == legacySettingsSize && saved.version == 1) ||
+       (size == sizeof(saved) && saved.version == settingsVersion)) &&
+      saved.pwm <= pwmOff && saved.zip[5] == '\0' && validZip(saved.zip) &&
+      saved.startInManual <= 1) {
+    saved.version = settingsVersion;
     settings = saved;
   }
 }
@@ -125,6 +135,7 @@ void sendState() {
   const time_t now = time(nullptr);
   JsonDocument doc;
   doc["mode"] = manualMode ? "manual" : "normal";
+  doc["startupMode"] = settings.startInManual ? "manual" : "normal";
   doc["pwm"] = settings.pwm;
   doc["zip"] = settings.zip;
   doc["leds"] = ledMask;
@@ -168,11 +179,19 @@ void updateSettings() {
     return;
   }
 
-  Settings updated;
+  Settings updated = settings;
   updated.pwm = pwm.toInt();
   zip.toCharArray(updated.zip, sizeof(updated.zip));
+  if (server.hasArg("startupMode")) {
+    const String startupMode = server.arg("startupMode");
+    if (startupMode != "normal" && startupMode != "manual") {
+      server.send(400, "text/plain", "Choose Normal or Manual startup mode.");
+      return;
+    }
+    updated.startInManual = startupMode == "manual";
+  }
   const bool changedZip = strcmp(updated.zip, settings.zip) != 0;
-  if (changedZip || updated.pwm != settings.pwm) {
+  if (changedZip || updated.pwm != settings.pwm || updated.startInManual != settings.startInManual) {
     if (!saveSettings(updated)) {
       server.send(500, "text/plain", "Could not save settings to flash.");
       return;
@@ -251,6 +270,7 @@ void setup() {
     pinMode(pin, OUTPUT);
   }
   loadSettings();
+  manualMode = settings.startInManual;
 
   server.collectHeaders(controlHeader);
   server.on("/", HTTP_GET, []() {

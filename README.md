@@ -37,8 +37,8 @@ arduino-cli upload --fqbn esp8266:esp8266:d1_mini --input-dir build --port COM6 
 
 Open [hanukkiah.local](http://hanukkiah.local/) from a device on the same network. If the hostname does not resolve, use the IP address shown for `hanukkiah` in your router's client list. The dashboard uses HTTP and has no login, so keep it on a trusted LAN.
 
-- **Normal mode** is selected at startup. Save a five-digit U.S. ZIP code to load the eight-night schedule in that location's time zone. At each lighting time, the board turns on the shamash and candles 1 through that night's number. It turns them off at the following sunrise.
+- **Normal mode** follows the eight-night schedule for your saved five-digit U.S. ZIP code. At each lighting time, the board turns on the shamash and candles 1 through that night's number. It turns them off at the following sunrise.
 - **Manual mode** lets each candle and the shamash stay on or off independently until you switch it again or return to Normal mode.
-- **Settings** saves PWM and ZIP to flash. PWM defaults to `80`. The active-low scale runs from `0` (full on) to `100` (off). A blank ZIP pauses automatic lighting.
+- **Settings** saves PWM, ZIP, and startup mode to flash. The board starts in Normal mode by default. Choose Manual to start with all LEDs off and control them from the dashboard. The startup setting takes effect the next time the board boots. PWM defaults to `80`. The active-low scale runs from `0` (full on) to `100` (off). A blank ZIP pauses automatic lighting.
 
 Normal mode syncs the clock via NTP and retrieves [candle-lighting times](https://www.hebcal.com/home/195/jewish-calendar-rest-api) and [sunrise times](https://www.hebcal.com/home/1663/zmanim-halachic-times-api) from Hebcal over HTTPS. It keeps the loaded schedule in memory while powered. After a restart, it needs Internet access to sync the clock and fetch the schedule again.
