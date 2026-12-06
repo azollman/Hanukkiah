@@ -67,3 +67,7 @@ Open [hanukkiah.local](http://hanukkiah.local/) from a device on the same networ
 To choose how the board boots, open **Settings**, set **Startup mode** to **Auto** or **Manual**, and select **Save settings**. Auto is the default. Manual starts with all LEDs off. The saved choice takes effect on the next boot.
 
 Auto mode syncs the clock via NTP and retrieves [candle-lighting times](https://www.hebcal.com/home/195/jewish-calendar-rest-api) and [sunrise times](https://www.hebcal.com/home/1663/zmanim-halachic-times-api) from Hebcal over HTTPS. It keeps the loaded schedule in memory while powered. After a restart, it needs Internet access to sync the clock and fetch the schedule again.
+
+## Credits
+
+I modeled the Hanukkiah by hand in Fusion 360 and designed the hardware. Codex wrote the firmware and web dashboard.
