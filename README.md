@@ -70,4 +70,4 @@ Auto mode syncs the clock via NTP and retrieves [candle-lighting times](https://
 
 ## Credits
 
-I modeled the Hanukkiah by hand in Fusion 360 and designed the hardware. Codex wrote the firmware and web dashboard.
+I modeled the Hanukkiah by hand in Fusion 360 and designed the hardware. Codex wrote the firmware and web dashboard [and most of the README].
