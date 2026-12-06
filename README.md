@@ -1,6 +1,8 @@
 # Hanukkiah
 
-An ESP8266 D1 mini controls eight candles and a shamash from a browser on your local Wi-Fi network. It can follow the Hanukkah lighting schedule for a U.S. ZIP code or let you switch each LED on and off by hand.
+Build a 3D-printable Hanukkiah with eight LED candles and a shamash. The printable model has a modular body that can be adjusted for height and taken apart for storage. The [Bambu Studio project](Hanukkiah.3mf) includes the base, vertical sections, arms, and candle stems.
+
+An ESP8266 D1 mini controls the LEDs from a browser on your local Wi-Fi network. It can follow the Hanukkah lighting schedule for a U.S. ZIP code or let you switch each LED on and off by hand.
 
 ![Render of the assembled Hanukkiah](Hanukkiah.png)
 
