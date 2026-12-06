@@ -185,7 +185,7 @@ void updateSettings() {
   if (server.hasArg("startupMode")) {
     const String startupMode = server.arg("startupMode");
     if (startupMode != "normal" && startupMode != "manual") {
-      server.send(400, "text/plain", "Choose Normal or Manual startup mode.");
+      server.send(400, "text/plain", "Choose Auto or Manual startup mode.");
       return;
     }
     updated.startInManual = startupMode == "manual";
@@ -217,7 +217,7 @@ void updateMode() {
   }
   const String mode = server.arg("mode");
   if (mode != "normal" && mode != "manual") {
-    server.send(400, "text/plain", "Choose Normal or Manual mode.");
+    server.send(400, "text/plain", "Choose Auto or Manual mode.");
     return;
   }
   manualMode = mode == "manual";

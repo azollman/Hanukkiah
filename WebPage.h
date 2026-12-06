@@ -59,7 +59,7 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
     <section aria-labelledby="mode-label">
       <h2 id="mode-label">Mode</h2>
       <div class="modes" role="group" aria-labelledby="mode-label">
-        <button data-mode="normal" aria-pressed="false" disabled>Normal</button>
+        <button data-mode="normal" aria-pressed="false" disabled>Auto</button>
         <button data-mode="manual" aria-pressed="false" disabled>Manual</button>
       </div>
       <p id="feedback" role="status">Connecting to the board&hellip;</p>
@@ -95,7 +95,7 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
           <input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" disabled>
           <label for="startup-mode">Startup mode</label>
           <select id="startup-mode" disabled>
-            <option value="normal">Normal (automatic)</option>
+            <option value="normal">Auto</option>
             <option value="manual">Manual</option>
           </select>
         </div>
@@ -196,7 +196,7 @@ const char webPage[] PROGMEM = R"HTML(<!doctype html>
       });
       [slider, number, zip, startupMode, save].forEach(control => { control.disabled = !state || busy; });
       if (!state) return;
-      setText(select('#candle-hint'), manual ? 'Select a candle to turn it on or off.' : 'The schedule controls the candles in Normal mode.');
+      setText(select('#candle-hint'), manual ? 'Select a candle to turn it on or off.' : 'The schedule controls the candles in Auto mode.');
       if (!dirty) {
         slider.value = number.value = state.pwm;
         zip.value = state.zip;
